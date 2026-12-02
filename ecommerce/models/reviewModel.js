@@ -22,7 +22,7 @@ const getReviewsByProduct = async (productId) => {
   );
   return reviews.rows.map((review) => ({
     ...review,
-    comments: comments.rows.filter((c) => c.review_id === review.id),
+    comments: comments.rows.filter((c) => c.reviewId === review.id),
   }));
 };
 

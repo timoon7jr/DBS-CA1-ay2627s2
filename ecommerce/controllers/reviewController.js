@@ -2,7 +2,7 @@ const reviewModel = require("../models/reviewModel");
 const productModel = require("../models/productModel");
 
 const isValidRating = (rating) => Number.isInteger(Number(rating)) && rating >= 1 && rating <= 5;
-const canModify = (user, review) => user.role === 1 || user.id === review.member_id;
+const canModify = (user, review) => user.role === 1 || user.id === review.memberId;
 
 const getReviewsByProduct = async (req, res) => {
   try {

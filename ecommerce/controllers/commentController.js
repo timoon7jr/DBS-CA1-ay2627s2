@@ -29,7 +29,7 @@ const deleteComment = async (req, res) => {
     if (!existing) {
       return res.status(404).json({ success: false, message: "Comment not found." });
     }
-    if (req.user.role !== 1 && req.user.id !== existing.member_id) {
+    if (req.user.role !== 1 && req.user.id !== existing.memberId) {
       return res.status(403).json({ success: false, message: "You can only delete your own comment." });
     }
     await commentModel.deleteComment(id);
