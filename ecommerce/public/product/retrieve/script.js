@@ -19,8 +19,32 @@ document.addEventListener("DOMContentLoaded", () => {
 // 2. Send a POST request to /api/comment/create
 // 3. Display a success or error message
 // =============================================================
-function createComment(reviewId) {
-  // TODO: Students to implement this function
+async function createComment(reviewId) {
+  const input = document.getElementById(`commentText-${reviewId}`);
+  const commentText = input ? input.value.trim() : "";
+  if (!commentText) {
+    showError("Please enter a comment.");
+    return;
+  }
+  try {
+    const res = await fetch("/api/comment/create", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+      body: JSON.stringify({ review_id: reviewId, comment_text: commentText }),
+    });
+    const data = await res.json();
+    if (data.success) {
+      input.value = "";
+      showSuccess(data.message);
+    } else {
+      showError(data.message);
+    }
+  } catch (err) {
+    showError("Failed to create comment. Please try again.");
+  }
 }
 
 // =============================================================
@@ -30,8 +54,25 @@ function createComment(reviewId) {
 // 2. Send a DELETE request to /api/comment/delete
 // 3. Display a success or error message
 // =============================================================
-function deleteComment(commentId) {
-  // TODO: Students to implement this function
+async function deleteComment(commentId) {
+  try {
+    const res = await fetch("/api/comment/delete", {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+      body: JSON.stringify({ id: commentId }),
+    });
+    const data = await res.json();
+    if (data.success) {
+      showSuccess(data.message);
+    } else {
+      showError(data.message);
+    }
+  } catch (err) {
+    showError("Failed to delete comment. Please try again.");
+  }
 }
 
 async function loadProducts() {
@@ -128,4 +169,10 @@ function showError(msg) {
   const el = document.getElementById("message");
   el.textContent = msg;
   el.className = "message error";
+}
+
+function showSuccess(msg) {
+  const el = document.getElementById("message");
+  el.textContent = msg;
+  el.className = "message success";
 }
