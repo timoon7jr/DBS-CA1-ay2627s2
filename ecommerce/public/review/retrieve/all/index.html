@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Product Reviews – HydroMax Shop</title>
+  <title>My Reviews – HydroMax Shop</title>
   <link rel="stylesheet" href="/product/retrieve/style.css"/>
   <link rel="stylesheet" href="/review/style.css"/>
 </head>
@@ -13,23 +13,20 @@
     <div class="nav-links">
       <span class="nav-welcome">Welcome, <strong id="navUsername">User</strong></span>
       <a href="/product/retrieve" class="nav-link">Products</a>
-      <a href="/review/retrieve/all" class="nav-link">Reviews</a>
+      <a href="/review/retrieve/all" class="nav-link">My Reviews</a>
       <button class="btn-logout" onclick="logout()">Logout</button>
     </div>
   </nav>
 
   <div class="page-header">
     <div class="page-header-inner">
-      <h1>Product Reviews</h1>
-      <p>Reviews and comments for a product</p>
+      <h1>My Reviews</h1>
+      <p>Update or delete the reviews you have written</p>
     </div>
   </div>
 
   <main class="main-content">
     <div id="message" class="message hidden"></div>
-    <div class="filter-bar">
-      <select id="productSelect" class="filter-select" onchange="loadReviews()"></select>
-    </div>
     <div id="reviewList"></div>
   </main>
 

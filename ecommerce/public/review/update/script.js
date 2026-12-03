@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   document.getElementById("navUsername").textContent = localStorage.getItem("username") || "User";
 
-  if (!localStorage.getItem("selectedReviewId") || !localStorage.getItem("selectedProductId")) {
+  if (!localStorage.getItem("selectedReviewId")) {
     window.location.href = "/review/retrieve/all";
     return;
   }
@@ -16,7 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 async function loadReview() {
   const reviewId = Number(localStorage.getItem("selectedReviewId"));
-  const data = await fetchProductReviews(localStorage.getItem("selectedProductId"));
+  const data = await fetchMyReviews();
   const review = data.success && data.reviews.find((r) => r.id === reviewId);
   if (!review) {
     showMessage(data.message || "Review not found.", "error");

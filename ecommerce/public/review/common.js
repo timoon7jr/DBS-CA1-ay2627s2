@@ -11,14 +11,6 @@ function currentMemberId() {
   return Number(localStorage.getItem("memberId"));
 }
 
-function isAdmin() {
-  return Number(localStorage.getItem("role")) === 1;
-}
-
-function canModify(ownerId) {
-  return isAdmin() || currentMemberId() === ownerId;
-}
-
 function escapeHtml(value) {
   const div = document.createElement("div");
   div.textContent = value == null ? "" : String(value);
@@ -54,8 +46,9 @@ async function apiRequest(url, method, body) {
   }
 }
 
-async function fetchProductReviews(productId) {
-  return apiRequest(`/api/review/retrieve/all/${productId}`, "GET");
+// All reviews written by the logged-in member.
+async function fetchMyReviews() {
+  return apiRequest("/api/review/retrieve/all", "GET");
 }
 
 function logout() {
