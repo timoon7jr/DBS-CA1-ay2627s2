@@ -76,7 +76,7 @@
           <div class="stat-icon" style="background:#d4edda;">💰</div>
           <div class="stat-info">
             <div class="stat-value" id="statTotalRevenue">–</div>
-            <div class="stat-label">Total Revenue</div>
+            <div class="stat-label">Total Amount</div>
           </div>
         </div>
         <div class="stat-card">
@@ -155,6 +155,8 @@
               <option value="total_amount">Total Amount (Highest First)</option>
               <option value="customer_name">Customer Name (A–Z)</option>
               <option value="status">Status</option>
+              <option value="order_count">Number of Orders (Highest First)</option>
+              <option value="total_quantity">Quantity (Highest First)</option>
             </select>
           </div>
 
@@ -176,6 +178,35 @@
               <option value="COMPLETED">Completed</option>
               <option value="PACKING">Packing</option>
               <option value="CANCELLED">Cancelled</option>
+            </select>
+          </div>
+
+
+          <!-- Age Group -->
+          <div class="filter-group">
+            <label class="filter-label">Age Group (at order date)</label>
+            <select id="ageGroupFilter" class="filter-input">
+              <option value="">All Ages</option>
+              <option value="<20">Under 20</option>
+              <option value="20-29">20 – 29</option>
+              <option value="30-39">30 – 39</option>
+              <option value="40-49">40 – 49</option>
+              <option value="50+">50 and above</option>
+            </select>
+          </div>
+
+          <!-- Group By -->
+          <div class="filter-group">
+            <label class="filter-label">Group By</label>
+            <select id="groupBy" class="filter-input">
+              <option value="none">No grouping (order lines)</option>
+              <option value="product">Product</option>
+              <option value="product_type">Product Category</option>
+              <option value="gender">Gender</option>
+              <option value="age_group">Age Group</option>
+              <option value="member">Member</option>
+              <option value="month">Month</option>
+              <option value="status">Order Status</option>
             </select>
           </div>
 
@@ -201,7 +232,7 @@
 
         <div class="table-wrapper">
           <table class="data-table" id="summaryTable">
-            <thead>
+            <thead id="summaryTableHead">
               <tr>
                 <th>Order ID</th>
                 <th>Order Date</th>
