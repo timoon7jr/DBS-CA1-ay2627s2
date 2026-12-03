@@ -1,43 +1,40 @@
 const commentModel = require("../models/commentModel");
-const reviewModel = require("../models/reviewModel");
+const { handleDbError } = require("../utils/dbErrors");
 
 const createComment = async (req, res) => {
   try {
-    const { review_id, comment_text } = req.body;
-    if (!review_id || !comment_text || !comment_text.trim()) {
-      return res.status(400).json({ success: false, message: "Review ID and comment text are required." });
-    }
-    const review = await reviewModel.getReviewById(review_id);
-    if (!review) {
-      return res.status(404).json({ success: false, message: "Review not found." });
-    }
-    const comment = await commentModel.createComment(review_id, req.user.id, comment_text.trim());
-    res.status(201).json({ success: true, message: "Comment created.", comment });
+    const { review_id, parent_comment_id, comment_text } = req.body;
+    const comment = await commentModel.createComment(
+      req.user.id,
+      review_id ?? null,
+      parent_comment_id ?? null,
+      comment_text ?? null
+    );
+    res.status(201).json({ success: true, message: "Comment posted.", comment });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+    handleDbError(err, res);
+  }
+};
+
+const getComments = async (req, res) => {
+  try {
+    const comments = await commentModel.getComments(req.params.reviewId, null);
+    res.json({ success: true, comments });
+  } catch (err) {
+    handleDbError(err, res);
   }
 };
 
 const deleteComment = async (req, res) => {
   try {
-    const { id } = req.body;
-    if (!id) {
-      return res.status(400).json({ success: false, message: "Comment ID is required." });
-    }
-    const existing = await commentModel.getCommentById(id);
-    if (!existing) {
-      return res.status(404).json({ success: false, message: "Comment not found." });
-    }
-    if (req.user.role !== 1 && req.user.id !== existing.memberId) {
-      return res.status(403).json({ success: false, message: "You can only delete your own comment." });
-    }
-    await commentModel.deleteComment(id);
-    res.json({ success: true, message: "Comment deleted." });
+    const removed = await commentModel.deleteComment(req.user.id, req.body.id ?? null);
+    res.json({
+      success: true,
+      message: removed > 1 ? `Comment and ${removed - 1} repl${removed === 2 ? "y" : "ies"} deleted.` : "Comment deleted.",
+    });
   } catch (err) {
-    console.error(err);
-    res.status(500).json({ success: false, message: "Server error." });
+    handleDbError(err, res);
   }
 };
 
-module.exports = { createComment, deleteComment };
+module.exports = { createComment, getComments, deleteComment };
