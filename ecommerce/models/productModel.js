@@ -10,18 +10,20 @@ const getProductById = async (id) => {
   return result.rows[0];
 };
 
+// Reviews come from get_reviews() and their threaded comments from get_comments();
+// each review gets a flat, display-ordered `comments` array (see `depth`).
 const getProductWithReviews = async (id) => {
   const product = await query("SELECT * FROM public.product WHERE id = $1", [id]);
-  const reviews = await query(
-    `SELECT r.id, r.rating, r.review_text, r.updated_at,
-            m.username AS member_username
-     FROM public.review r
-     JOIN public.member m ON r.member_id = m.id
-     WHERE r.product_id = $1
-     ORDER BY r.updated_at DESC`,
-    [id]
-  );
-  return { product: product.rows[0], reviews: reviews.rows };
+  if (!product.rows[0]) return { product: undefined, reviews: [] };
+  const reviews = await query("SELECT * FROM public.get_reviews(NULL, $1)", [id]);
+  const comments = await query("SELECT * FROM public.get_comments(NULL, $1)", [id]);
+  return {
+    product: product.rows[0],
+    reviews: reviews.rows.map((review) => ({
+      ...review,
+      comments: comments.rows.filter((c) => c.reviewId === review.id),
+    })),
+  };
 };
 
 module.exports = { getAllProducts, getProductById, getProductWithReviews };
